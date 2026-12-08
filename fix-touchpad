@@ -1,0 +1,11 @@
+#!/bin/bash
+
+EVENT_PATH="/dev/input/by-path/pci-0000:00:15.0-platform-i2c_designware.0-event-mouse"
+
+if [ -L "$EVENT_PATH" ]; then
+    exit 0
+fi
+
+echo 1 > /sys/bus/pci/devices/0000:00:15.0/remove
+sleep 1
+echo 1 > /sys/bus/pci/rescan

@@ -1,0 +1,11 @@
+[Unit]
+Description=Fix Lenovo I2C touchpad
+After=multi-user.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/fix-touchpad
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
